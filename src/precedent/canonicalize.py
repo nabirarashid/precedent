@@ -62,13 +62,27 @@ TOOL_ARG_ROLES: dict[str, dict[str, str]] = {
     "cool": {"object": "object", "receptacle": "receptacle"},
     "clean": {"object": "object", "receptacle": "receptacle"},
     "go": {"receptacle": "receptacle"},
-    "open": {"receptacle": "receptacle"},
+    # "open" is shared with the SWE-agent ACI set below; arg names are disjoint
+    # per domain and arg_roles maps only the names a call passes.
+    "open": {"receptacle": "receptacle", "path": "path", "line": "line"},
     "close": {"receptacle": "receptacle"},
     "toggle": {"object": "object"},
     "examine": {"object": "object"},
     "use": {"object": "object"},
     "look": {},
     "inventory": {},
+    # SWE-agent classic ACI commands (nebius adapter: sweagent.py). The token
+    # is the command verb; paths, line numbers, search strings and edit bodies
+    # are SURFACE arg_values. "open" is merged into the ALFWorld entry above.
+    "goto": {"line": "line"},
+    "create": {"path": "path"},
+    "edit": {"range": "range", "body": "content"},
+    "search_dir": {"query": "query"},
+    "search_file": {"query": "query"},
+    "find_file": {"query": "query"},
+    "scroll_up": {},
+    "scroll_down": {},
+    "exit": {},
 }
 
 # Short display names for canonical tokens; the prototype's signatures used

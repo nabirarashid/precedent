@@ -29,3 +29,9 @@ LEARNED: structure-then-BM25 rerank HURTS on this track (MRR 0.488 vs 0.660); th
 BLOCKED: nothing.
 NEXT: production embedder + incumbent (Mem0 or LangMem) baselines; SWE track design (query-by-pattern premise); then results writeup.
 SCOPE FLAG: none.
+
+## Nov 23 — pivot: SWE is the benchmark, ALFWorld is evidence only
+DONE: checkpoint doc reviewed; clarifying questions surfaced that the only passing benchmark track is off-domain.
+DECIDED (Nabira): ALFWorld track 1 stands as proof the mechanism works but stops being "the benchmark"; no further ALFWorld work until the SWE track has a verdict. Gold remains outcome-agnostic. The SWE relevance definition will be label-free: task labels (same bug, same bug family) are dead by evidence.
+NEXT: nebius adapter + neighbor-predictivity probe: do a run's structural neighbors predict its outcome and exit status above chance, beyond what run length alone predicts, and beyond what lexical neighbors predict?
+SCOPE FLAG: none.
