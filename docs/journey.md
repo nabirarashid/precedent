@@ -35,3 +35,10 @@ DONE: checkpoint doc reviewed; clarifying questions surfaced that the only passi
 DECIDED (Nabira): ALFWorld track 1 stands as proof the mechanism works but stops being "the benchmark"; no further ALFWorld work until the SWE track has a verdict. Gold remains outcome-agnostic. The SWE relevance definition will be label-free: task labels (same bug, same bug family) are dead by evidence.
 NEXT: nebius adapter + neighbor-predictivity probe: do a run's structural neighbors predict its outcome and exit status above chance, beyond what run length alone predicts, and beyond what lexical neighbors predict?
 SCOPE FLAG: none.
+
+## Dec 4 — SWE probe passed; track 2 becomes the benchmark
+DONE: SWE-agent adapter (11 ACI verbs + shell fallthrough, spacing artifact normalized); neighbor-predictivity probe on 10k nebius runs: structural kNN AUC 0.688 (k=10) vs length-only 0.465 vs lexical TF-IDF 0.500; exit-status acc 0.788 vs length 0.832 vs majority 0.680.
+DECIDED (Nabira): SWE track relevance = retrieved runs are informative about how the query ends; grader-only use of outcome; retriever is blind to it. Track 2 (SWE) is primary; track 1 (ALFWorld) is mechanism evidence.
+LEARNED: length predicts termination mechanism (exit status) but not success; structure predicts success; words predict neither.
+NEXT: run track 2 with BM25/MiniLM/length/random; then production embedder + incumbent memory system on both tracks; then writeup.
+SCOPE FLAG: none.
