@@ -53,7 +53,13 @@ src/precedent/records.py      # v0 schema as code: TraceRecord/Step with enforce
 src/precedent/canonicalize.py # v0 canonicalizer: TraceRecord -> structural Signature
 src/precedent/similarity.py   # v0 structural similarity: n-gram motifs, IDF
                               # weighting, find_similar
-tests/                        # schema + canonicalizer + similarity guarantees as tests
+src/precedent/alfworld.py     # AgentInstruct/ALFWorld ingest adapter (verb-only tokens)
+src/precedent/sweagent.py     # nebius/SWE-agent ingest adapter (ACI verbs + bash fallthrough)
+src/precedent/benchmark.py    # track-1 harness: items, systems, metrics, exact chance
+src/precedent/benchmark_swe.py # track-2 harness: sparse structural scoring (verified
+                              # against the shipped scorer), vectorized BM25, metrics
+tests/                        # schema + canonicalizer + similarity + adapter
+                              # + benchmark guarantees as tests
 scripts/load_sample_traces.py # stream real SWE-agent trajectories into
                               # TraceRecords, print their signatures
 scripts/make_handcheck.py     # generate the 20-run hand-check review sheet
@@ -61,12 +67,22 @@ scripts/demo_find_similar.py  # find_similar over 100 real runs, top-3 neighbors
 scripts/audit_nebius_dataset.py # dataset audit (first 20k rows) for benchmark design
 scripts/audit_nebius_part2.py # full-dataset counts + lexical overlap measurement
 scripts/premise_family_gold.py # mutation-family gold premise test (SWE-smith)
+scripts/fetch_alfworld_corpus.py # pinned, sha256-verified corpus fetch into data/ (gitignored)
+scripts/premise_alfworld.py   # ALFWorld premise test (passed)
+scripts/run_track1.py         # benchmark track 1 runner -> docs/results/track1-v0.md
+scripts/probe_swe_predictivity.py # SWE neighbor-predictivity probe (passed)
+scripts/run_track2.py         # benchmark track 2 runner -> docs/results/track2-v0.md
 docs/trace-record-schema.md   # the v0 record schema (the ingest contract)
 docs/spec/signature-spec-v0.md # the v0 signature spec (spec of record)
+docs/design/benchmark-design.md # benchmark design v2 (track 2 primary, track 1 evidence)
+docs/results/track1-v0.md     # track 1 results: recall/MRR/pull vs exact chance
+docs/results/track2-v0.md     # track 2 results: outcome AUC, exit-status acc, repo pull
 docs/notes/m1-spec-notes.md   # signature-spec requirements learned from real data
 docs/notes/handcheck-20.md    # M1 hand-check: 20 runs, reviewed 20/20 faithful
 docs/notes/nebius-audit.md    # nebius dataset audit for benchmark design (parts 1+2)
 docs/notes/family-premise.md  # family-gold premise test: measurements + verdict
+docs/notes/alfworld-premise.md # ALFWorld premise test: measurements + verdict
+docs/notes/swe-predictivity.md # SWE probe: structural kNN vs length vs lexical
 docs/evidence/corpus-log.md   # M0 evidence study: demand-signal corpus + method
 docs/evidence/findings-memo.md # M0 findings memo and headline-feature verdict
 docs/journey.md               # dated session log
@@ -76,8 +92,9 @@ To run it yourself:
 
 ```
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e . pytest
-python -m pytest tests/ -q          # 46 tests: schema + canonicalizer + similarity
+pip install -e . pytest scikit-learn rank_bm25
+python -m pytest tests/ -q          # 70 tests: schema, canonicalizer, similarity,
+                                    # adapters, benchmark harness
 pip install datasets
 python scripts/load_sample_traces.py  # streams 5 real traces, prints signatures
 ```
@@ -91,7 +108,8 @@ python scripts/load_sample_traces.py  # streams 5 real traces, prints signatures
 - [x] Structural signature spec v0, reviewed ([docs/spec/signature-spec-v0.md](docs/spec/signature-spec-v0.md))
 - [x] Canonicalizer v0: implemented, tested, and hand-checked 20/20 ([docs/notes/handcheck-20.md](docs/notes/handcheck-20.md)) — M1 complete
 - [x] Retrieval v0: `find_similar` over n-gram structural motifs with IDF weighting ([src/precedent/similarity.py](src/precedent/similarity.py)), demoed on real traces
-- [x] Benchmark harness, track 1 (ALFWorld): structural retrieval beats chance 3.4x on recall@1 while BM25 and MiniLM fall at or below chance (below chance on low-lexical-overlap gold); see [docs/results/track1-v0.md](docs/results/track1-v0.md)
+- [x] Benchmark track 1 (ALFWorld, mechanism evidence): structural retrieval beats chance 3.4x on recall@1 while BM25 and MiniLM fall at or below chance (below chance on low-lexical-overlap gold); see [docs/results/track1-v0.md](docs/results/track1-v0.md)
+- [x] Benchmark track 2 (SWE-agent trajectories, primary): on 10,000 coding-agent runs, structurally retrieved neighbors predict run outcome at AUC 0.688 vs 0.542 (BM25), 0.506 (MiniLM, 256-token input), 0.489 (random); see [docs/results/track2-v0.md](docs/results/track2-v0.md)
 - [ ] Demo notebook
 - [ ] v0.1 release
 
