@@ -42,3 +42,10 @@ DECIDED (Nabira): SWE track relevance = retrieved runs are informative about how
 LEARNED: length predicts termination mechanism (exit status) but not success; structure predicts success; words predict neither.
 NEXT: run track 2 with BM25/MiniLM/length/random; then production embedder + incumbent memory system on both tracks; then writeup.
 SCOPE FLAG: none.
+
+## Dec 5 — embedding baselines read the whole trajectory
+DONE: chunked MiniLM, chunked bge-base, and long-context nomic (8k) added to both tracks; subsample fairness rule enforced; openai_small only with explicit key and a $5 cap.
+RESULT: track 1 (headline: low-overlap MRR): structural 0.709 vs best embedder 0.177 (truncated MiniLM; chunked MiniLM 0.146, chunked bge 0.157 — chunking made it worse). Track 2 (headline: AUC k=10): structural 0.688 vs best embedder 0.518 (minilm_chunked; bge_chunked 0.501, CI straddling chance, after 87 min of embedding); chunking raised repo pull (0.170 -> 0.303) more than outcome signal. nomic_long skipped (remote code incompatible with installed transformers 5); openai_small skipped (no key, no spend).
+DECIDED: nothing new; the relevance definitions stand.
+NEXT: incumbent memory system (Mem0 or LangMem) baseline; then writeup.
+SCOPE FLAG: none.
