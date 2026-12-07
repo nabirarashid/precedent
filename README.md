@@ -110,6 +110,7 @@ python scripts/load_sample_traces.py  # streams 5 real traces, prints signatures
 - [x] Retrieval v0: `find_similar` over n-gram structural motifs with IDF weighting ([src/precedent/similarity.py](src/precedent/similarity.py)), demoed on real traces
 - [x] Benchmark track 1 (ALFWorld, mechanism evidence): structural retrieval beats chance 3.4x on recall@1 while BM25 and MiniLM fall at or below chance (below chance on low-lexical-overlap gold); see [docs/results/track1-v0.md](docs/results/track1-v0.md)
 - [x] Benchmark track 2 (SWE-agent trajectories, primary): on 10,000 coding-agent runs, structurally retrieved neighbors predict run outcome at AUC 0.688 vs 0.542 (BM25), 0.506 (MiniLM, 256-token input), 0.489 (random); see [docs/results/track2-v0.md](docs/results/track2-v0.md)
+- [x] Production embedder + incumbent baselines (v2): text-embedding-3-small on the full sets and Mem0 as shipped (all of track 1; 1,000-run track-2 subsample) — structural stays first on both headline metrics (track-1 low-overlap MRR 0.709 vs 0.279 Mem0, 0.142 openai_small; track-2 AUC k=10 0.688 vs 0.558 openai_small full set, 0.676 vs 0.595 Mem0 on the subsample); see [docs/results/track1-v2.md](docs/results/track1-v2.md) and [docs/results/track2-v2.md](docs/results/track2-v2.md)
 - [ ] Demo notebook
 - [ ] v0.1 release
 

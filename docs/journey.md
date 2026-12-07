@@ -49,3 +49,10 @@ RESULT: track 1 (headline: low-overlap MRR): structural 0.709 vs best embedder 0
 DECIDED: nothing new; the relevance definitions stand.
 NEXT: incumbent memory system (Mem0 or LangMem) baseline; then writeup.
 SCOPE FLAG: none.
+
+## Dec 6 — production embedder and incumbent baselines
+DONE: text-embedding-3-small on full sets; Mem0 (as shipped, OpenAI defaults) on all of track 1 and a 1,000-run track-2 subsample under the fairness rule. Spend: ~$13 total — $1.94 embeddings (the $0.97 stage billed twice across a crash), $1.63 measured on the final run, ~$9.7 reconstructed at measured per-call rates for the 1,186 Mem0 adds paid by two killed runs; every stage estimate printed first and stayed under the $15 cap, but gpt-5-mini reasoning tokens ran ~7x the estimated output tokens.
+RESULT: track 1 (headline, low-overlap MRR): structural 0.709 vs openai_small 0.142 and Mem0 0.279, both below chance 0.351 (overall MRR: structural 0.660, Mem0 0.355, openai_small 0.180, chance 0.325). Track 2 (headline, outcome AUC k=10): structural 0.688 vs openai_small 0.558 on the full 10,000; on the 1,000-run fairness subsample structural 0.676 vs Mem0 0.595 and openai_small 0.642. Exit-status acc: structural 0.788 vs openai_small 0.663 (full); 0.740 vs Mem0 0.652 (subsample). Repo pull: structural 0.026 vs openai_small 0.257 (full); 0.014 vs Mem0 0.154 (subsample). Mem0 memories per run: track 1 min 2, median 8, mean 8.8, max 23, 0 runs with zero; track 2 min 0, median 5, mean 5.1, max 18, 18 runs with zero.
+DECIDED: nothing new.
+NEXT: results writeup; benchmark name goes public with it; then M3.
+SCOPE FLAG: none.
