@@ -13,7 +13,8 @@ scripts/run_track2.py. This module holds:
   query batch instead of a per-term Python loop (tests assert exact
   agreement with rank_bm25 on a synthetic corpus),
 - top-k neighbor selection that EXCLUDES candidates from the query's own
-  instance_id (no task-identity leakage),
+  instance_id (no task-identity leakage) or, via exclusion_groups(exclude=
+  "repo"), from the query's whole repo (held-out-repo split),
 - the track-2 metrics: success-fraction AUC, exit-status majority accuracy,
   same-repo pull, and a numpy bootstrap CI.
 """
@@ -154,44 +155,65 @@ class VectorBM25:
 
 # ---------------------------------------------------------------- neighbors
 
+def exclusion_groups(inst: Sequence[str], exclude: str = "instance") -> list[str]:
+    """The candidate-exclusion mode. "instance" (the default harness behavior)
+    drops candidates from the query's own instance_id; "repo" drops every
+    candidate from the query's repo (held-out-repo split). The returned labels
+    feed the `inst` argument of the top-k helpers, which exclude label-equal
+    candidates; compute them once per corpus, not per query."""
+    if exclude == "instance":
+        return list(inst)
+    if exclude == "repo":
+        return [repo_of(i) for i in inst]
+    raise ValueError(f'unknown exclude mode {exclude!r}; use "instance" or "repo"')
+
+
 def filter_topk(order: Sequence[int], query: int, inst: Sequence[str],
                 k_max: int) -> list[int]:
-    """Keep the first k_max candidates not from the query's instance."""
+    """Keep the first k_max candidates whose group label differs from the
+    query's (labels from exclusion_groups; raw instance ids = instance mode)."""
     return [int(c) for c in order
             if c != query and inst[c] != inst[query]][:k_max]
 
 
 def topk_from_sims(sims_row: np.ndarray, query: int, inst: Sequence[str],
-                   k_max: int) -> list[int]:
+                   k_max: int, pool_size: Optional[int] = None) -> list[int]:
+    """pool_size must exceed the largest exclusion group plus k_max (TOP_POOL
+    covers instance mode; repo mode passes a larger pool when a repo is big)."""
+    p = pool_size or TOP_POOL
     row = sims_row.copy()
     row[query] = -np.inf
-    pool = np.argpartition(-row, min(TOP_POOL, len(row) - 1))[:TOP_POOL]
+    pool = np.argpartition(-row, min(p, len(row) - 1))[:p]
     pool = pool[np.argsort(-row[pool], kind="stable")]
     return filter_topk(pool, query, inst, k_max)
 
 
-def topk_by_length(counts: Sequence[int], inst: Sequence[str],
-                   k_max: int) -> list[list[int]]:
+def topk_by_length(counts: Sequence[int], inst: Sequence[str], k_max: int,
+                   exclude: str = "instance",
+                   pool_size: Optional[int] = None) -> list[list[int]]:
     """Per query: nearest tool-call counts (ties by row index, deterministic)."""
+    groups = exclusion_groups(inst, exclude)
+    p = pool_size or TOP_POOL
     arr = np.asarray(counts)
     n = len(arr)
     out = []
     for q in range(n):
         diffs = np.abs(arr - arr[q])
         diffs[q] = np.iinfo(np.int64).max
-        pool = np.lexsort((np.arange(n), diffs))[:TOP_POOL]
-        out.append(filter_topk(pool, q, inst, k_max))
+        pool = np.lexsort((np.arange(n), diffs))[:p]
+        out.append(filter_topk(pool, q, groups, k_max))
     return out
 
 
 def topk_random(n: int, inst: Sequence[str], k_max: int,
-                seed: int = 0) -> list[list[int]]:
+                seed: int = 0, exclude: str = "instance") -> list[list[int]]:
     """The chance row: a fresh uniformly random ranking per query."""
+    groups = exclusion_groups(inst, exclude)
     rng = np.random.default_rng(seed)
     out = []
     for q in range(n):
         order = rng.permutation(n)
-        out.append(filter_topk(order, q, inst, k_max))
+        out.append(filter_topk(order, q, groups, k_max))
     return out
 
 

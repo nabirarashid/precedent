@@ -91,3 +91,45 @@ def test_vector_bm25_matches_rank_bm25_exactly():
     sims = (fast.query_matrix([0, 3]) @ fast.w.T).toarray()
     np.testing.assert_allclose(sims[0], ref.get_scores(docs[0]), atol=1e-9)
     np.testing.assert_allclose(sims[1], ref.get_scores(docs[3]), atol=1e-9)
+
+
+def test_repo_exclusion_holds():
+    """With exclude="repo", no returned candidate shares the query's repo."""
+    from precedent.benchmark_swe import exclusion_groups
+
+    inst = ["own__r1-1", "own__r1-2", "own__r1-2", "own__r2-9", "own__r3-4"]
+    groups = exclusion_groups(inst, "repo")
+    assert groups == ["own__r1", "own__r1", "own__r1", "own__r2", "own__r3"]
+    assert exclusion_groups(inst) == list(inst)  # default: instance mode
+    with pytest.raises(ValueError):
+        exclusion_groups(inst, "nope")
+
+    # instance mode would keep row 1 (different instance, same repo); repo
+    # mode must drop it even though it scores highest
+    sims = np.array([1.0, 0.99, 0.98, 0.5, 0.4])
+    top = topk_from_sims(sims, query=0, inst=groups, k_max=3)
+    assert top == [3, 4]
+    assert all(repo_of(inst[c]) != repo_of(inst[0]) for c in top)
+
+    nb = topk_by_length([5, 5, 5, 6, 9], inst, k_max=3, exclude="repo")
+    assert all(repo_of(inst[c]) != repo_of(inst[q])
+               for q, cand in enumerate(nb) for c in cand)
+
+    nb = topk_random(5, inst, k_max=4, seed=0, exclude="repo")
+    assert all(repo_of(inst[c]) != repo_of(inst[q])
+               for q, cand in enumerate(nb) for c in cand)
+    assert all(q not in cand for q, cand in enumerate(nb))
+
+
+def test_small_pool_recovers_with_pool_size():
+    """A pool smaller than the exclusion group starves; pool_size fixes it."""
+    inst = ["a"] * 6 + ["b", "c"]
+    sims = np.linspace(1.0, 0.3, 8)
+    import precedent.benchmark_swe as bswe
+    old = bswe.TOP_POOL
+    bswe.TOP_POOL = 4  # pool entirely swallowed by the query's own group
+    try:
+        assert topk_from_sims(sims, 0, inst, k_max=2) == []
+        assert topk_from_sims(sims, 0, inst, k_max=2, pool_size=8) == [6, 7]
+    finally:
+        bswe.TOP_POOL = old
