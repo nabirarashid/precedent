@@ -56,3 +56,10 @@ RESULT: track 1 (headline, low-overlap MRR): structural 0.709 vs openai_small 0.
 DECIDED: nothing new.
 NEXT: results writeup; benchmark name goes public with it; then M3.
 SCOPE FLAG: none.
+
+## Dec 25 — held-out split, visual pairs, and the metric control that fired
+DONE: held-out-repo eval (23d959d): structural AUC 0.688 -> 0.683 with no same-repo candidates allowed, openai_small 0.558 -> 0.533, others at chance; structure's signal is not repo lookalikes. Visual pairs extracted (1,154 WIN / 849 LOSS of 10,000, top-1 head-to-head). Public-readiness check written. Shallow-feature control (34d8db1): logistic on 12 cheap per-run features reaches AUC 0.734 [0.723, 0.745]; unsupervised shallow kNN 0.716; structural kNN 0.688. The control fired.
+DECIDED (Nabira, after raising the concern herself): outcome AUC is demoted to a diagnostic. The coding track has no headline metric until it has an answer key. Build-in-public post on hold until then.
+LEARNED: outcome-informativeness is carried mostly by run-shape statistics, not structural similarity; a metric must be controlled against cheap features before it is trusted.
+NEXT: TREC-style pooled relevance judgments on the coding track (rubric draft in docs/design/relevance-rubric-draft.md): 20-30 pair pilot (LLM judge vs owner), then full pool, then MRR/nDCG@5 per system. Timing per owner's other priorities. Writeup reports the control as a finding.
+SCOPE FLAG: none.
