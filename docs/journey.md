@@ -63,3 +63,9 @@ DECIDED (Nabira, after raising the concern herself): outcome AUC is demoted to a
 LEARNED: outcome-informativeness is carried mostly by run-shape statistics, not structural similarity; a metric must be controlled against cheap features before it is trusted.
 NEXT: TREC-style pooled relevance judgments on the coding track (rubric draft in docs/design/relevance-rubric-draft.md): 20-30 pair pilot (LLM judge vs owner), then full pool, then MRR/nDCG@5 per system. Timing per owner's other priorities. Writeup reports the control as a finding.
 SCOPE FLAG: none.
+
+## Dec 27 — reproducibility pass
+DONE: MIT LICENSE added; neighbor tie-breaking made deterministic (round to 9 decimals, lowest index); both tracks re-run from caches; four rows moved by at most 0.01 (headline track-2 structural AUC 0.688 -> 0.686); results files regenerated so every published number reproduces across processes.
+DECIDED: published numbers must reproduce under a fixed seed regardless of PYTHONHASHSEED; prior values stay in git history.
+NEXT: step-2 pilot (pooled relevance judgments) when the owner has an hour; writeup draft in parallel.
+SCOPE FLAG: none.

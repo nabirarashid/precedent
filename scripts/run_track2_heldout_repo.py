@@ -65,8 +65,9 @@ OUT = ROOT / "docs" / "results" / "track2-heldout-repo.md"
 CACHE = ROOT / "data" / "cache"
 
 # AUC (k=10) under exclude="instance", copied from docs/results/track2-v2.md
+# (as regenerated under deterministic tie-breaking; only structural moved).
 V2_AUC10 = {
-    "structural": 0.688, "bm25": 0.542, "minilm_chunked": 0.518,
+    "structural": 0.686, "bm25": 0.542, "minilm_chunked": 0.518,
     "bge_chunked": 0.501, "openai_small": 0.558, "length-only": 0.465,
     "random (chance)": 0.489,
 }
@@ -221,6 +222,9 @@ def main() -> None:
         "512-token chunks; mean-pooled, L2-normalized). openai_small: "
         "text-embedding-3-small vectors from the v2 cache. Structural scorer verified "
         f"against motif_similarity (max deviation {dev:.1e}).*",
+        "",
+        "*Numbers regenerated under deterministic tie-breaking (commit 41c98a1); "
+        "prior values differed by at most 0.01 and are in git history.*",
         "",
         *[f"*{n}*" for n in notes],
         "",
