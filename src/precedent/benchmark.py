@@ -128,9 +128,14 @@ System = Callable[[str], list[str]]  # query_id -> candidate ids, best first
 
 def make_structural(records: Sequence[TraceRecord], store: SignatureStore) -> System:
     by_id = {r.run_id: r for r in records}
+    pos = {s.run_id: i for i, s in enumerate(store.signatures)}
 
     def rank(query_id: str) -> list[str]:
         ranked = find_similar(by_id[query_id], store, k=len(records))
+        # Deterministic across processes: scores rounded to 9 decimals (float
+        # dust from hash-seed-dependent summation order is smaller), ties by
+        # lowest store index, as in scripts/find_visual_pairs.py.
+        ranked = sorted(ranked, key=lambda p_: (-round(p_[1], 9), pos[p_[0].run_id]))
         return [sig.run_id for sig, _ in ranked]
     return rank
 

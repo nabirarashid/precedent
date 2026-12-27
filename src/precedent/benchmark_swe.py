@@ -179,12 +179,16 @@ def filter_topk(order: Sequence[int], query: int, inst: Sequence[str],
 def topk_from_sims(sims_row: np.ndarray, query: int, inst: Sequence[str],
                    k_max: int, pool_size: Optional[int] = None) -> list[int]:
     """pool_size must exceed the largest exclusion group plus k_max (TOP_POOL
-    covers instance mode; repo mode passes a larger pool when a repo is big)."""
+    covers instance mode; repo mode passes a larger pool when a repo is big).
+
+    Deterministic across processes: similarities are rounded to 9 decimals
+    (summation-order float dust from hash-seed-dependent vocabulary order is
+    smaller) and ties are broken by lowest row index, as in
+    scripts/find_visual_pairs.py."""
     p = pool_size or TOP_POOL
-    row = sims_row.copy()
+    row = np.round(sims_row, 9)
     row[query] = -np.inf
-    pool = np.argpartition(-row, min(p, len(row) - 1))[:p]
-    pool = pool[np.argsort(-row[pool], kind="stable")]
+    pool = np.lexsort((np.arange(len(row)), -row))[:p]
     return filter_topk(pool, query, inst, k_max)
 
 

@@ -93,9 +93,10 @@ To run it yourself:
 ```
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e . pytest scikit-learn rank_bm25
-python -m pytest tests/ -q          # 70 tests: schema, canonicalizer, similarity,
+python -m pytest tests/ -q          # 78 tests: schema, canonicalizer, similarity,
                                     # adapters, benchmark harness
-pip install datasets
+pip install datasets                               # trace-streaming scripts
+pip install sentence-transformers openai tiktoken mem0ai  # baseline runners (optional)
 python scripts/load_sample_traces.py  # streams 5 real traces, prints signatures
 ```
 
@@ -109,8 +110,9 @@ python scripts/load_sample_traces.py  # streams 5 real traces, prints signatures
 - [x] Canonicalizer v0: implemented, tested, and hand-checked 20/20 ([docs/notes/handcheck-20.md](docs/notes/handcheck-20.md)) — M1 complete
 - [x] Retrieval v0: `find_similar` over n-gram structural motifs with IDF weighting ([src/precedent/similarity.py](src/precedent/similarity.py)), demoed on real traces
 - [x] Benchmark track 1 (ALFWorld, mechanism evidence): structural retrieval beats chance 3.4x on recall@1 while BM25 and MiniLM fall at or below chance (below chance on low-lexical-overlap gold); see [docs/results/track1-v0.md](docs/results/track1-v0.md)
-- [x] Benchmark track 2 (SWE-agent trajectories, primary): on 10,000 coding-agent runs, structurally retrieved neighbors predict run outcome at AUC 0.688 vs 0.542 (BM25), 0.506 (MiniLM, 256-token input), 0.489 (random); see [docs/results/track2-v0.md](docs/results/track2-v0.md)
+- [x] Benchmark track 2 (SWE-agent trajectories, primary): on 10,000 coding-agent runs, structurally retrieved neighbors predict run outcome at AUC 0.688 vs 0.542 (BM25), 0.506 (MiniLM, 256-token input), 0.489 (random); see [docs/results/track2-v0.md](docs/results/track2-v0.md). Outcome AUC is a diagnostic metric pending pooled relevance judgments: a control showed cheap per-run shape features predict outcome better than any retriever ([docs/notes/shallow-feature-control.md](docs/notes/shallow-feature-control.md))
 - [x] Production embedder + incumbent baselines (v2): text-embedding-3-small on the full sets and Mem0 as shipped (all of track 1; 1,000-run track-2 subsample) — structural stays first on both headline metrics (track-1 low-overlap MRR 0.709 vs 0.279 Mem0, 0.142 openai_small; track-2 AUC k=10 0.688 vs 0.558 openai_small full set, 0.676 vs 0.595 Mem0 on the subsample); see [docs/results/track1-v2.md](docs/results/track1-v2.md) and [docs/results/track2-v2.md](docs/results/track2-v2.md)
+- [x] Held-out-repo split and shallow-feature control: with no candidate allowed from the query's repo, structural AUC k=10 holds (0.688 to 0.683) while openai_small drops most (0.558 to 0.533); see [docs/results/track2-heldout-repo.md](docs/results/track2-heldout-repo.md). The control then showed a logistic on 12 cheap per-run features reaches AUC 0.734, above every retriever, demoting outcome AUC to a diagnostic; see [docs/notes/shallow-feature-control.md](docs/notes/shallow-feature-control.md)
 - [ ] Demo notebook
 - [ ] v0.1 release
 
