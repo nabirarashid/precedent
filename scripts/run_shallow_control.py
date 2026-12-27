@@ -72,12 +72,13 @@ VIEW = {"open", "editor.view", "goto", "scroll_up", "scroll_down"}
 SEARCH = {"bash.grep", "search_dir", "search_file", "find_file", "bash.find"}
 TEST = {"bash.python -m pytest", "bash.python -m unittest"}
 
-# Copied verbatim from docs/results/track2-v2.md and track2-heldout-repo.md.
+# Copied verbatim from docs/results/track2-v2.md and track2-heldout-repo.md
+# (as regenerated under deterministic tie-breaking, commit 41c98a1).
 REFERENCE_ROWS = [
     ["structural kNN (exclude=\"instance\", v2)",
-     "0.688 [0.675, 0.699]", "0.788 [0.780, 0.796]"],
+     "0.686 [0.673, 0.698]", "0.788 [0.780, 0.796]"],
     ["structural kNN (exclude=\"repo\", held-out)",
-     "0.683 [0.671, 0.694]", "0.786 [0.778, 0.794]"],
+     "0.683 [0.670, 0.694]", "0.786 [0.778, 0.794]"],
 ]
 TAIL_ROWS = [
     ["length-only (exclude=\"instance\", v2)",
@@ -85,8 +86,8 @@ TAIL_ROWS = [
     ["random (chance, exclude=\"instance\", v2)",
      "0.489 [0.476, 0.503]", "0.663 [0.654, 0.673]"],
 ]
-STRUCTURAL_AUC10 = {"instance": 0.688, "repo": 0.683}
-STRUCTURAL_CI = {"instance": (0.675, 0.699), "repo": (0.671, 0.694)}
+STRUCTURAL_AUC10 = {"instance": 0.686, "repo": 0.683}
+STRUCTURAL_CI = {"instance": (0.673, 0.698), "repo": (0.670, 0.694)}
 
 FEATURES = [
     "step_count", "tool_call_count", "distinct_token_count", "n_edit",

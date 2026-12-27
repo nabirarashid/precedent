@@ -4,14 +4,14 @@
 
 | system | AUC (k=10) | exit acc (k=10) |
 |---|---|---|
-| structural kNN (exclude="instance", v2) | 0.688 [0.675, 0.699] | 0.788 [0.780, 0.796] |
-| structural kNN (exclude="repo", held-out) | 0.683 [0.671, 0.694] | 0.786 [0.778, 0.794] |
-| shallow kNN (exclude="instance") | 0.716 [0.704, 0.727] | 0.928 [0.923, 0.933] |
-| shallow kNN (exclude="repo") | 0.706 [0.694, 0.717] | 0.928 [0.923, 0.933] |
+| structural kNN (exclude="instance", v2) | 0.686 [0.673, 0.698] | 0.788 [0.780, 0.796] |
+| structural kNN (exclude="repo", held-out) | 0.683 [0.670, 0.694] | 0.786 [0.778, 0.794] |
+| shallow kNN (exclude="instance") | 0.717 [0.706, 0.728] | 0.927 [0.922, 0.932] |
+| shallow kNN (exclude="repo") | 0.715 [0.704, 0.727] | 0.927 [0.922, 0.933] |
 | shallow logistic (GroupKFold by instance) | 0.734 [0.723, 0.745] | n/a (no neighbor list) |
 | length-only (exclude="instance", v2) | 0.465 [0.452, 0.478] | 0.832 [0.825, 0.839] |
 | random (chance, exclude="instance", v2) | 0.489 [0.476, 0.503] | 0.663 [0.654, 0.673] |
 
-AUC (k=10) gap, structural kNN minus best shallow predictor (shallow logistic, structural under matched exclusion "instance"): 0.688 [0.675, 0.699] - 0.734 [0.723, 0.745] = -0.046.
-The structural 95% CI [0.675, 0.699] excludes the best shallow point estimate (0.734).
+AUC (k=10) gap, structural kNN minus best shallow predictor (shallow logistic, structural under matched exclusion "instance"): 0.686 [0.673, 0.698] - 0.734 [0.723, 0.745] = -0.048.
+The structural 95% CI [0.673, 0.698] excludes the best shallow point estimate (0.734).
 
