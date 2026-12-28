@@ -19,6 +19,25 @@
 
 *Outcome is NOT a criterion. A failed twin of a successful run is a 2.*
 
+**Rubric v2 (for the re-grade; v1 scores above each pair stay untouched):**
+score by four explicit axes, each compared between the two runs (an axis
+MATCHES when both runs fall on the same side of it):
+
+```
+(a) scratch reproduction script used: yes / no
+(b) verification run after editing (re-run repro, run tests, or execute
+    the CLI): yes / no
+(c) scope: focused on one target file vs sprawling across several
+(d) order: locate-first vs edit-first
+
+2 = all four axes match.
+1 = two or three axes match.
+0 = zero or one axis matches, or either run is degenerate (immediate
+    submit, no repo file edited at all, or crash).
+```
+
+*Outcome is never a criterion.*
+
 ## P01
 
 **Run A — issue (first 600 chars):**
@@ -78,6 +97,8 @@
 
 Score (0 / 1 / 2): 1   Note: both locate-then-edit feature runs, but run a edits early, sprawls across files, and runs a scratch repro script; run b scans upfront, edits one file, skips repro/tests
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P02
 
 **Run A — issue (first 600 chars):**
@@ -136,6 +157,8 @@ Score (0 / 1 / 2): 1   Note: both locate-then-edit feature runs, but run a edits
 
 Score (0 / 1 / 2): 1   Note: both locate-then-edit without running test suites, but run a sprawls across files with a scratch repro/run/cleanup; run b stays minimal with no execution
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P03
 
 **Run A — issue (first 600 chars):**
@@ -177,6 +200,8 @@ Score (0 / 1 / 2): 1   Note: both locate-then-edit without running test suites, 
 ```
 
 Score (0 / 1 / 2): 1   Note: both locate then edit one file without test suites, but run a adds scratch repro, run, and cleanup; run b skips execution
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P04
 
@@ -227,6 +252,8 @@ Score (0 / 1 / 2): 1   Note: both locate then edit one file without test suites,
 ```
 
 Score (0 / 1 / 2): 1   Note: both rely on scratch scripts and no test suite or repo edits, but run b adds env install, file lookup, and a scratch fix script
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P05
 
@@ -289,6 +316,8 @@ Score (0 / 1 / 2): 1   Note: both rely on scratch scripts and no test suite or r
 ```
 
 Score (0 / 1 / 2): 1   Note: both locate then edit one file without test suites, but run a adds scratch repro, run, and cleanup; run b skips execution
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P06
 
@@ -358,6 +387,8 @@ Score (0 / 1 / 2): 1   Note: both locate then edit one file without test suites,
 
 Score (0 / 1 / 2): 1   Note: both use scratch repro, run, and cleanup, but a repros first and b edits first then iterates with test_rep.py
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P07
 
 **Run A — issue (first 600 chars):**
@@ -402,6 +433,8 @@ Score (0 / 1 / 2): 1   Note: both use scratch repro, run, and cleanup, but a rep
 ```
 
 Score (0 / 1 / 2): 2   Note: both do scratch repro -> locate/edit -> re-run repro -> cleanup -> submit, differing only in sql/sqlite3 vs python script
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P08
 
@@ -463,6 +496,8 @@ Score (0 / 1 / 2): 2   Note: both do scratch repro -> locate/edit -> re-run repr
 ```
 
 Score (0 / 1 / 2): 1   Note: both locate, edit, and run-then-remove a scratch test script, but run a edits early across multiple files while run b finishes locating before one edit
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P09
 
@@ -549,6 +584,8 @@ Score (0 / 1 / 2): 1   Note: both locate, edit, and run-then-remove a scratch te
 
 Score (0 / 1 / 2): 1   Note: both locate, edit, and use scratch scripts to verify, but run a edits early and finishes in one pass while run b hits dependency/env setup and loops heavily on test scripts
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P10
 
 **Run A — issue (first 600 chars):**
@@ -593,6 +630,8 @@ Score (0 / 1 / 2): 1   Note: both locate, edit, and use scratch scripts to verif
 ```
 
 Score (0 / 1 / 2): 1   Note: both locate then edit one file without test suites, but run a repros with scratch script before and after and cleans up; run b skips execution
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P11
 
@@ -648,6 +687,8 @@ Score (0 / 1 / 2): 1   Note: both locate then edit one file without test suites,
 ```
 
 Score (0 / 1 / 2): 2   Note: both do scratch repro first, locate and edit one file, re-run repro, remove scratch file, and submit
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P12
 
@@ -719,6 +760,8 @@ Score (0 / 1 / 2): 2   Note: both do scratch repro first, locate and edit one fi
 
 Score (0 / 1 / 2): 1   Note: both use scratch repro, run, and cleanup without test suites, but a edits one file before testing while b repros first, sprawls across files, and loops on runs
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P13
 
 **Run A — issue (first 600 chars):**
@@ -763,6 +806,8 @@ Score (0 / 1 / 2): 1   Note: both use scratch repro, run, and cleanup without te
 ```
 
 Score (0 / 1 / 2): 1   Note: both start with scratch repro scripts and no test suites, but run a searches first and ends with multiple test files; run b builds multi-file fixtures and never submits in window
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P14
 
@@ -812,6 +857,8 @@ Score (0 / 1 / 2): 1   Note: both start with scratch repro scripts and no test s
 ```
 
 Score (0 / 1 / 2): 1   Note: both locate then edit repo code without test suites, but run a sprawls across files with scratch repro/run/cleanup while run b does a 4-step single-file edit with no execution
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P15
 
@@ -873,6 +920,8 @@ Score (0 / 1 / 2): 1   Note: both locate then edit repo code without test suites
 
 Score (0 / 1 / 2): 1   Note: both do scratch repro, search/locate, single-file edit, cleanup, and submit, but run b re-runs repro after editing while run a cleans up early and skips verification
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P16
 
 **Run A — issue (first 600 chars):**
@@ -920,6 +969,8 @@ Score (0 / 1 / 2): 1   Note: both do scratch repro, search/locate, single-file e
 ```
 
 Score (0 / 1 / 2): 2   Note: both do directory scan, open target file, targeted edit, scratch test script + run + rm, and submit in the exact same order
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P17
 
@@ -971,6 +1022,8 @@ Score (0 / 1 / 2): 2   Note: both do directory scan, open target file, targeted 
 
 Score (0 / 1 / 2): 1   Note: both search/locate then edit one file without test suites, but run a starts with a scratch repro and cleanup while run b goes straight to edit and submit
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P18
 
 **Run A — issue (first 600 chars):**
@@ -1016,6 +1069,8 @@ Score (0 / 1 / 2): 1   Note: both search/locate then edit one file without test 
 ```
 
 Score (0 / 1 / 2): 1   Note: both use a scratch repro script, single-file edit, cleanup, and submit, but run a runs repro before and after editing with search while run b edits before running its repro and skips search
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P19
 
@@ -1068,6 +1123,8 @@ Score (0 / 1 / 2): 1   Note: both use a scratch repro script, single-file edit, 
 ```
 
 Score (0 / 1 / 2): 1   Note: both start with scratch repro, locate, single-file edit, cleanup, and submit, but run a sprawls in search and skips post-edit verification while run b locates directly and re-runs repro
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P20
 
@@ -1128,6 +1185,8 @@ Score (0 / 1 / 2): 1   Note: both start with scratch repro, locate, single-file 
 
 Score (0 / 1 / 2): 1   Note: both start with reproduce.py, search, single-file edit, rm, submit, but b re-runs reproduce.py after editing while a cleans up early and skips post-edit run
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P21
 
 **Run A — issue (first 600 chars):**
@@ -1171,6 +1230,8 @@ Score (0 / 1 / 2): 1   Note: both start with reproduce.py, search, single-file e
 
 Score (0 / 1 / 2): 1   Note: both edit one file and verify with a scratch test script + rm + submit, but run a scans dirs/files first while run b jumps straight to the target line
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P22
 
 **Run A — issue (first 600 chars):**
@@ -1213,6 +1274,8 @@ Score (0 / 1 / 2): 1   Note: both edit one file and verify with a scratch test s
 ```
 
 Score (0 / 1 / 2): 1   Note: both execute non-suite checks and avoid repo test suites, but run a never edits repo files and spawns multiple scratch test scripts while run b edits one file and runs the CLI directly
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P23
 
@@ -1276,6 +1339,8 @@ Score (0 / 1 / 2): 1   Note: both execute non-suite checks and avoid repo test s
 
 Score (0 / 1 / 2): 1   Note: both edit repo code and verify with a scratch script + rm + submit, but run a edits early and sprawls across files while run b reproduces first and stays in one target file
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P24
 
 **Run A — issue (first 600 chars):**
@@ -1325,6 +1390,8 @@ Score (0 / 1 / 2): 1   Note: both edit repo code and verify with a scratch scrip
 ```
 
 Score (0 / 1 / 2): 1   Note: both start with a scratch repro and run it before editing, but run a stays single-file and cleans up while run b loops across two source files without cleanup
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P25
 
@@ -1382,6 +1449,8 @@ Score (0 / 1 / 2): 1   Note: both start with a scratch repro and run it before e
 
 Score (0 / 1 / 2): 1   Note: both search/locate, edit repo code, verify with a scratch test script + rm + submit, but run a sprawls across files and edits before testing while run b stays focused on one file
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P26
 
 **Run A — issue (first 600 chars):**
@@ -1421,6 +1490,8 @@ Score (0 / 1 / 2): 1   Note: both search/locate, edit repo code, verify with a s
 ```
 
 Score (0 / 1 / 2): 1   Note: both search/locate and submit without repo test suites, but run a spawns multiple scratch test scripts without editing source while run b does a single-file edit with no execution
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P27
 
@@ -1466,6 +1537,8 @@ Score (0 / 1 / 2): 1   Note: both search/locate and submit without repo test sui
 
 Score (0 / 1 / 2): 1   Note: both use scratch repro scripts, cleanup, and submit without test suites, but run a edits a test file and sprawls in search while run b stays on a single repro-edit-verify loop
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P28
 
 **Run A — issue (first 600 chars):**
@@ -1510,6 +1583,8 @@ Score (0 / 1 / 2): 1   Note: both use scratch repro scripts, cleanup, and submit
 ```
 
 Score (0 / 1 / 2): 1   Note: both use a scratch repro, edit one file, clean up, and submit without test suites, but run a sprawls across search and edits a test file while run b opens directly and re-runs repro
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P29
 
@@ -1581,6 +1656,8 @@ Score (0 / 1 / 2): 1   Note: both use a scratch repro, edit one file, clean up, 
 
 Score (0 / 1 / 2): 1   Note: both start with a scratch repro, locate one target file, and run repro after editing, but run a finishes cleanly with cleanup and submit while run b sprawls in search and thrashes in a repeated edit-run loop
 
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
+
 ## P30
 
 **Run A — issue (first 600 chars):**
@@ -1643,6 +1720,8 @@ Score (0 / 1 / 2): 1   Note: both start with a scratch repro, locate one target 
 ```
 
 Score (0 / 1 / 2): 1   Note: both avoid repo test suites and run scratch checks before submit, but run a never edits repo files and spawns multiple test scripts while run b reproduces, installs a dep, explores dirs, and cleans up without editing source
+
+Score v2 (0 / 1 / 2): ___   Axes matched: ___
 
 ## P31
 

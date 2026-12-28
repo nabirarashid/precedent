@@ -1,4 +1,4 @@
-# Relevance rubric (draft) for pooled judgments, coding track
+# Relevance rubric v2 for pooled judgments, coding track
 
 Question per (query run, candidate run) pair, judged from RAW
 trajectories (issue text + full command list), never from signatures,
@@ -6,18 +6,19 @@ blind to which system retrieved the candidate:
 
 "Did these two runs do the same kind of work?"
 
-2 = same core workflow and tactic: the same phases in the same order
-    with the same kind of moves (e.g. locate via search, reproduce with
-    a script, iterate edit-then-run on one file, run the test suite,
-    submit), even though the code, repo, and wording differ.
-1 = broadly similar phase structure but a different core pattern (e.g.
-    both reproduce-then-edit, but one iterates on tests while the other
-    never runs them; or one is exploration-heavy and the other edits
-    immediately).
-0 = unrelated work (different phases, different kinds of moves, or one
-    run is degenerate: immediate submit, pure exploration, or a crash).
+Score by four explicit axes, each compared between the two runs (an
+axis MATCHES when both runs fall on the same side of it):
 
-Outcome is NOT a criterion. A failed twin of a successful run is a 2.
-Judges see no outcome labels.
+(a) scratch reproduction script used: yes / no;
+(b) verification run after editing (re-run the repro, run tests, or
+    execute the CLI): yes / no;
+(c) scope: focused on one target file vs sprawling across several;
+(d) order: locate-first vs edit-first.
 
-Pilot: 20-30 pairs, LLM judge vs owner, before any full pool.
+2 = all four axes match.
+1 = two or three axes match.
+0 = zero or one axis matches, or either run is degenerate (immediate
+    submit, no repo file edited at all, or crash).
+
+Outcome is never a criterion; judges never see outcomes, system names,
+ranks or signatures.
