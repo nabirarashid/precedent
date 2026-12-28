@@ -69,3 +69,10 @@ DONE: MIT LICENSE added; neighbor tie-breaking made deterministic (round to 9 de
 DECIDED: published numbers must reproduce under a fixed seed regardless of PYTHONHASHSEED; prior values stay in git history.
 NEXT: step-2 pilot (pooled relevance judgments) when the owner has an hour; writeup draft in parallel.
 SCOPE FLAG: none.
+
+## Dec 28 — relevance pilot: human labels work, LLM judge does not yet
+DONE: 88-pair pool built (6 queries, top-5 from structural/bm25/openai_small; Mem0 rankings lost with its temp store). Owner judged 30 under rubric v1 (27 ones), regraded under rubric v2 (four explicit axes) to 8/14/8, plus 15 fresh pairs (5/3/7). LLM judge (gpt-4o-mini) self-consistency 0.93-0.97 but owner agreement fell under v2 (exact 0.37 regraded, 0.33 fresh); scope axis agreement 0.47 is the cause; the judge over-scores and misses clean 2s (P07, P16). Per-system means over 45 pairs: 1.00 / 1.10 / 1.09, no separation at this n. Spend: under $0.05.
+DECIDED: rubric v3 must define scope mechanically (distinct repo files edited: 1 vs 2+) and fix the 40-command window before any full-pool labeling. LLM judge not trusted for the full pool as is.
+OPEN: whether a programmatic rubric (axes computed from raw commands, validated against the 45 human labels) is an acceptable answer key; whether "same tactic" is the relevance level Precedent should be judged on.
+NEXT: design discussion (owner + technical bot) on the open questions; then rubric v3 re-pilot or programmatic axes; full pool; then MRR/nDCG per system.
+SCOPE FLAG: none.
