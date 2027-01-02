@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional, Sequence
@@ -137,6 +138,61 @@ def make_structural(records: Sequence[TraceRecord], store: SignatureStore) -> Sy
         # lowest store index, as in scripts/find_visual_pairs.py.
         ranked = sorted(ranked, key=lambda p_: (-round(p_[1], 9), pos[p_[0].run_id]))
         return [sig.run_id for sig, _ in ranked]
+    return rank
+
+
+def make_unigram_cosine(store: SignatureStore) -> System:
+    """Shallow control (a): plain cosine over per-run canonical-token (verb)
+    unigram counts. No n-grams, no IDF. Deterministic: similarities rounded
+    to 9 decimals, ties by candidate id (the dense-system convention)."""
+    import numpy as np
+    sigs = store.signatures
+    ids = [s.run_id for s in sigs]
+    vocab = {t: j for j, t in enumerate(sorted({t for s in sigs for t in s.canonical_steps}))}
+    x = np.zeros((len(sigs), len(vocab)))
+    for i, s in enumerate(sigs):
+        for t, c in Counter(s.canonical_steps).items():
+            x[i, vocab[t]] = c
+    norms = np.linalg.norm(x, axis=1)
+    norms[norms == 0.0] = 1.0
+    x = x / norms[:, None]
+    idx = {rid: i for i, rid in enumerate(ids)}
+
+    def rank(query_id: str) -> list[str]:
+        q = idx[query_id]
+        sims = np.round(x @ x[q], 9)
+        order = sorted((i for i in range(len(ids)) if i != q),
+                       key=lambda i: (-sims[i], ids[i]))
+        return [ids[i] for i in order]
+    return rank
+
+
+def make_shallow_knn(store: SignatureStore, verb_table: Sequence[str]) -> System:
+    """Shallow control (b): per-run features = step count, count of each verb
+    in `verb_table`, distinct-verb count; z-scored over the store; Euclidean
+    nearest neighbors. Deterministic: distances rounded to 9 decimals, ties
+    by candidate id."""
+    import numpy as np
+    sigs = store.signatures
+    ids = [s.run_id for s in sigs]
+    feats = []
+    for s in sigs:
+        c = Counter(s.canonical_steps)
+        feats.append([float(s.step_count)]
+                     + [float(c.get(v, 0)) for v in verb_table]
+                     + [float(len(set(s.canonical_steps)))])
+    x = np.asarray(feats)
+    mu, sd = x.mean(axis=0), x.std(axis=0)
+    sd[sd == 0.0] = 1.0
+    z = (x - mu) / sd
+    idx = {rid: i for i, rid in enumerate(ids)}
+
+    def rank(query_id: str) -> list[str]:
+        q = idx[query_id]
+        d = np.round(np.linalg.norm(z - z[q], axis=1), 9)
+        order = sorted((i for i in range(len(ids)) if i != q),
+                       key=lambda i: (d[i], ids[i]))
+        return [ids[i] for i in order]
     return rank
 
 
